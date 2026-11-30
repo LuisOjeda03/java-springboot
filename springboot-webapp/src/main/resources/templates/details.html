@@ -13,5 +13,11 @@
         <li th:if="${user.email}" th:text="${user.email}"></li>
         <li th:if="${user.email == null}" th:text="${'No tiene email'}"></li>
     </ul>
+<a th:href="@{/list}">Ver listado</a> <br>
+<a th:href="@{/api/params/parametro?message=hola a todos}">Ver mensaje forma 1</a> <br>
+<a th:href="@{/api/params/parametro(message='hola a todos')}">Ver mensaje forma 2</a> <br>
+<a th:href="@{/api/params/parametros(text='hola a todos', code=1010)}">Ver mensaje forma 3</a> <br>
+<a th:href="@{/api/var/baz/Hola a todos}">Ver mensaje forma 4</a> <br>
+<a th:href="@{'/api/var/baz/'+${title}}">Ver mensaje forma 5</a>
 </body>
 </html>
