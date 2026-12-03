@@ -15,7 +15,11 @@ import com.luis.springboot.di.app.springboot_di.services.ProductService;
 public class SomeController {
 
     // Singleton
-    private ProductService service = new ProductService();
+    private final ProductService service;
+
+    SomeController(ProductService service) {
+        this.service = service;
+    }
 
     @GetMapping("")
     public List<Product> list(){
