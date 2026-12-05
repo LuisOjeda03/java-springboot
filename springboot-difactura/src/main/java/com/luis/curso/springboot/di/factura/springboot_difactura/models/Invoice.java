@@ -3,7 +3,6 @@ package com.luis.curso.springboot.di.factura.springboot_difactura.models;
 import java.util.List;
 
 import org.springframework.stereotype.Component;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 
 @Component
@@ -14,11 +13,11 @@ public class Invoice {
     @Value("${invoice.description}")
     private String description;
 
-    @Autowired
-    private List<Item> items;
+    private final List<Item> items;
 
-    public Invoice(Client client){
+    public Invoice(Client client, List items){
         this.client = client;
+        this.items = items;
     }
 
     public Client getClient() {
@@ -48,5 +47,4 @@ public class Invoice {
     public double getTotal(){
         return items.stream().mapToDouble(Item::getImporte).sum();
     }
-
 }
