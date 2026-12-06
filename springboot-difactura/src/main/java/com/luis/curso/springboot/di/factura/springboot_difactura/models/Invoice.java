@@ -2,22 +2,58 @@ package com.luis.curso.springboot.di.factura.springboot_difactura.models;
 
 import java.util.List;
 
-import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.web.context.annotation.RequestScope;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 
 @Component
+@RequestScope
+// @JsonIgnoreProperties({"targetSource", "advisors"})
 public class Invoice {
 
     private Client client;
 
-    @Value("${invoice.description}")
+    @Value("${invoice.description.office}")
     private String description;
 
-    private final List<Item> items;
+    @Autowired
+    @Qualifier("default")
+    private List<Item> items;
 
-    public Invoice(Client client, List items){
+    public Invoice(Client client){
         this.client = client;
-        this.items = items;
+    }
+
+    /*
+        PostConstruct es una anotacion utilizada para ejecutar
+        un metodo luego de construir un bean.
+
+        Al momento de crear un bean, los atributos son nulos, posteriormente
+        toman un valor.
+    */
+    @PostConstruct 
+    public void init(){
+        System.out.println("Creando el componente de la factura");
+        client.setName(client.getName() + " " + client.getLastname());
+    }
+
+    /*
+        PreDetroy es una anotacion utilizada para ejecutar un metodo
+        antes de destruir el componente.
+
+        Se puede utilizar para cerrar recursos abiertos, limpiar algun
+        recurso, etc.
+    */
+   @PreDestroy
+    public void destroy(){
+        System.out.println("Destruyendo el componente Invoice");
     }
 
     public Client getClient() {
