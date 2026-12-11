@@ -17,6 +17,16 @@ public class MvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+
         registry.addInterceptor(timeInterceptor);
+
+        // Para incluir rutas al interceptor:
+        // registry.addInterceptor(timeInterceptor).addPathPatterns("/app/bar", "/app/foo");
+
+        // Para excluir rutas:
+        // registry.addInterceptor(timeInterceptor).excludePathPatterns("/app/bar", "/app/foo");
+
+        // Nota: para incluir todo dentro de una ruta usar **:
+        // registry.addInterceptor(timeInterceptor).excludePathPatterns("/app/**");
     }
 }
