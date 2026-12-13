@@ -1,6 +1,9 @@
 package com.luis.curso.springboot.calendar.interceptor.springboot_horario.interceptors;
 
 import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Value;
@@ -10,6 +13,7 @@ import org.springframework.web.servlet.ModelAndView;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import tools.jackson.databind.ObjectMapper;
 
 @Component
 public class CalendarInterceptor implements HandlerInterceptor {
@@ -41,6 +45,20 @@ public class CalendarInterceptor implements HandlerInterceptor {
             request.setAttribute("message", message.toString());
             return true;
         }
+        ObjectMapper mapper = new ObjectMapper();
+        Map<String, Object> data = new HashMap<>();
+        StringBuilder message = new StringBuilder("Cerrado, fuera del horario de atención a clientes. ");
+        message.append("Favor de volver en el horario de atención de las ");
+        message.append(open);
+        message.append("hrs. a ");
+        message.append(close);
+        message.append("hrs.");
+        data.put("message", message.toString());
+        data.put("date", new Date());
+
+        response.setContentType("application/json");
+        response.setStatus(401);
+        response.getWriter().write(mapper.writeValueAsString(data));
         return false;
     }
     
