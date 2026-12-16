@@ -22,4 +22,9 @@ public class GreetingController {
     public ResponseEntity<?> greeting(){
         return ResponseEntity.ok(Collections.singletonMap("greeting", greetingService.sayHello("Luis", "Hola")));
     }
+
+    @GetMapping("/greeting-error")
+    public ResponseEntity<?> greetingError(){
+        return ResponseEntity.ok(Collections.singletonMap("greeting", greetingService.sayHelloError("Luis", "Hola")));
+    }
 }
