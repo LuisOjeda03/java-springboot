@@ -7,11 +7,10 @@ import java.util.Scanner;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.luis.curso.springboot.jpa.springboot_jpa.entities.Person;
 import com.luis.curso.springboot.jpa.springboot_jpa.repositories.PersonRepository;
-
-import jakarta.transaction.Transactional;
 
 @SpringBootApplication
 public class SpringbootJpaApplication implements CommandLineRunner {
@@ -39,8 +38,11 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 	public void create() {
 		Scanner sc = new Scanner(System.in);
 
+		System.out.print("Nombre de la persona: ");
 		String name = sc.nextLine();
+		System.out.print("Apellido de la persona: ");
 		String lastname = sc.nextLine();
+		System.out.print("Lenguaje de programación preferido: ");
 		String programmingLanguage = sc.nextLine();
 
 		sc.close();
@@ -54,6 +56,8 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 		repository.findById(personNew.getId()).ifPresent(System.out::println);
 	}
 
+	// Transaccion de solo lectura:
+	@Transactional(readOnly = true)
 	public void findOne(){
 
 		// Manera numero 1
@@ -73,6 +77,7 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 		repository.findOneLikeName("ri").ifPresent(System.out::println);
 	}
 
+	@Transactional(readOnly = true)
 	public void list(){
 		// List<Person> persons = (List<Person>) repository.findAll();
 		// List<Person> persons = (List<Person>) repository.findByProgrammingLanguage("Java");
