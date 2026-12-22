@@ -31,7 +31,119 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 		
 		// findOne();
 
-		create();
+		// create();
+
+		// update();
+
+		// delete2();
+
+		// personalizedQueries();
+
+		personalizedQueries2();
+	}
+
+	@Transactional
+	public void personalizedQueries2(){
+		System.out.println("=============== Consulta por Objeto Persona y Lenguaje de Prog. ===============");
+		List<Object[]> personsRegs = repository.findAllMixPerson();
+
+		personsRegs.forEach(reg -> {
+			System.out.println("programmingLanguage= " + reg[1] + ", person= " + reg[0]);
+		});
+
+		System.out.println("=============== Consulta que Puebla y devuelve objetos Person ===============");
+		List<Person> persons = repository.findAllObjectPersonPersonalized();
+
+		persons.forEach(System.out::println);
+	}
+
+	@Transactional(readOnly = true)
+	public void personalizedQueries(){
+		Scanner sc = new Scanner(System.in);
+		System.out.println("=============== Consulta de nombre por ID ===============");
+		System.out.print("ID de la persona a buscar: ");
+		Long id = sc.nextLong();
+		sc.close();
+		System.out.println("=============== Solo el nombre ===============");
+		String name = repository.getNameById(id);
+		System.out.println(name);
+
+		System.out.println("=============== Solo el ID ===============");
+		Long idDb = repository.getIdById(id);
+		System.out.println(id);
+
+		System.out.println("=============== Nombre completo ===============");
+		String fullname = repository.getFullNameById(idDb);
+		System.out.println(fullname);
+
+		System.out.println("=============== Consulta de datos personalizados ===============");
+		Object[] personReg = (Object[]) repository.obtenerPersonDataById(id);
+		System.out.println("ID= " + personReg[0] + ", nombre= " + personReg[1] + ", apellido= " + personReg[2] + ", lenguaje= " + personReg[3]);
+
+		System.out.println("=============== Consulta por campos personalizados ===============");
+		List<Object[]> regs = repository.obtenerPersonDataList();
+
+		regs.stream().forEach(p -> System.out.println("ID= " + p[0] + ", nombre= " + p[1] + ", apellido= " + p[2] + ", lenguaje= " + p[3]));
+	}
+
+	@Transactional
+	public void delete(){
+		
+		Scanner sc = new Scanner(System.in);
+
+		System.out.print("Ingrese el ID a eliminar: ");
+		Long id = sc.nextLong();
+		list();
+
+		Optional<Person> optionalPerson = repository.findById(id);
+
+		/* 
+			if(optionalPerson.isPresent()){
+				repository.delete(optionalPerson.get());
+			} else {
+				System.out.println("El usuario no existe.");
+			}
+		*/
+		optionalPerson.ifPresentOrElse(person -> repository.delete(person), () -> System.out.println("El usuario no existe"));
+
+		list();
+		sc.close();
+	}
+
+	@Transactional
+	public void delete2(){
+		
+		Scanner sc = new Scanner(System.in);
+
+		System.out.print("Ingrese el ID a eliminar: ");
+		Long id = sc.nextLong();
+		list();
+		repository.deleteById(id);
+		list();
+		sc.close();
+	}
+
+	@Transactional
+	public void update(){
+		Scanner sc = new Scanner(System.in);
+		System.out.print("Ingrese el ID de la persona a editar: ");
+		long id = sc.nextLong();
+
+		Optional<Person> optionalPerson = repository.findById(id);
+		optionalPerson.ifPresent(person -> {
+
+			System.out.println(person.toString());
+
+			System.out.print("Ingrese el lenguaje de programación a editar: ");
+			String programmingLanguage = sc.next();
+			person.setProgrammingLanguage(programmingLanguage);
+			Person personDb = repository.save(person);
+			System.out.println(personDb.toString());
+		});
+		if(optionalPerson.isEmpty()){
+			System.out.println("El usuario no existe.");
+		}
+		sc.close();
 	}
 
 	@Transactional
@@ -79,14 +191,14 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 
 	@Transactional(readOnly = true)
 	public void list(){
-		// List<Person> persons = (List<Person>) repository.findAll();
+		List<Person> persons = (List<Person>) repository.findAll();
 		// List<Person> persons = (List<Person>) repository.findByProgrammingLanguage("Java");
-		//List<Person> persons = (List<Person>) repository.buscarPorLenguaje("Java", "Andres");
-		List<Person> persons = (List<Person>) repository.findByProgrammingLanguageAndName("Java", "Andres");
+		// List<Person> persons = (List<Person>) repository.buscarPorLenguaje("Java", "Andres");
+		// List<Person> persons = (List<Person>) repository.findByProgrammingLanguageAndName("Java", "Andres");
 
 		persons.stream().forEach(person -> System.out.println(person));
 
-		List<Object[]> personsValues = repository.obtenerPersonData();
-		personsValues.stream().forEach(person -> System.out.println(person[0] + " experto en " + person[1]));
+		// List<Object[]> personsValues = repository.obtenerPersonData();
+		// personsValues.stream().forEach(person -> System.out.println(person[0] + " experto en " + person[1]));
 	}
 }
