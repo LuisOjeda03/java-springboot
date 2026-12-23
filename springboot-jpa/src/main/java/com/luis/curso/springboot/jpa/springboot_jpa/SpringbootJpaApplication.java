@@ -9,6 +9,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.luis.curso.springboot.jpa.springboot_jpa.dto.PersonDTO;
 import com.luis.curso.springboot.jpa.springboot_jpa.entities.Person;
 import com.luis.curso.springboot.jpa.springboot_jpa.repositories.PersonRepository;
 
@@ -55,6 +56,11 @@ public class SpringbootJpaApplication implements CommandLineRunner {
 		List<Person> persons = repository.findAllObjectPersonPersonalized();
 
 		persons.forEach(System.out::println);
+
+		System.out.println("Consulta que puebla y devuelve objetos DTO de una clase personalizada");
+		List<PersonDTO> personDTO = repository.findAllPersonDTOPersonalized();
+
+		personDTO.forEach(System.out::println);
 	}
 
 	@Transactional(readOnly = true)

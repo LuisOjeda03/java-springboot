@@ -6,9 +6,14 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
+import com.luis.curso.springboot.jpa.springboot_jpa.dto.PersonDTO;
 import com.luis.curso.springboot.jpa.springboot_jpa.entities.Person;
 
 public interface PersonRepository extends CrudRepository<Person, Long> {
+
+    // Indicar toda la ruta exacta para que pueda resolver la instanciacion
+    @Query("select new com.luis.curso.springboot.jpa.springboot_jpa.dto.PersonDTO(p.name, p.lastname) from Person p")
+    List<PersonDTO> findAllPersonDTOPersonalized();
 
     @Query("select new Person(p.name, p.lastname) from Person p")
     List<Person> findAllObjectPersonPersonalized();
